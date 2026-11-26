@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>FORÇA.TECH — Jogo da Forca Tecnológico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="terminal"> &gt; iniciando_jogo.exe</p>
+      <h1><span>FORÇA.</span><em>TECH</em></h1>
+      <p class="subtitle">Descubra a palavra antes que o robô entre em pane!</p>
+    </header>
+
+    <section class="stats" aria-label="Estatísticas">
+      <div class="stat"><small>PONTOS</small><strong id="score">0</strong></div>
+      <div class="stat"><small>SEQUÊNCIA</small><strong id="streak">0</strong></div>
+      <div class="stat"><small>RECORDE</small><strong id="record">0</strong></div>
+    </section>
+
+    <section class="game-panel">
+      <div class="robot-stage">
+        <svg class="robot" viewBox="0 0 300 330" role="img" aria-label="Robô que se desmonta conforme os erros">
+          <g class="frame" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M65 30 H215 M65 30 V292 M30 292 H260"/>
+            <path d="M215 30 V48" stroke="#70f3b0" stroke-dasharray="4 8"/>
+          </g>
+          <g id="robot-parts" stroke="#70f3b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="head"><rect x="116" y="62" width="68" height="62" rx="15"/><circle cx="135" cy="83" r="5" fill="#70f3b0"/><circle cx="165" cy="83" r="5" fill="#70f3b0"/><path d="M135 104 H165" stroke="#d66bd8"/></g>
+            <g id="body"><rect x="120" y="130" width="60" height="88" rx="12"/><rect x="138" y="148" width="24" height="14" rx="3" fill="#d66bd8" stroke="#d66bd8"/><circle cx="150" cy="190" r="6" fill="#70f3b0"/></g>
+            <g id="leftArm"><path d="M120 146 L90 184"/></g>
+            <g id="rightArm"><path d="M180 146 L210 184"/></g>
+            <g id="leftLeg"><path d="M135 218 L120 262"/></g>
+            <g id="rightLeg"><path d="M165 218 L180 262"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="word-info"><span class="category" id="category">Tecnologia</span><span id="wordLength">0 letras</span></div>
+      <div class="battery">
+        <div class="battery-label"><span>Energia</span><span id="livesText">6/6</span></div>
+        <div class="battery-bars" id="batteryBars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button class="hint" id="hintBtn">💡 Ver dica <span>(-5 pontos)</span></button>
+      <p class="hint-text" id="hintText" hidden></p>
+    </section>
+
+    <section class="word-area" aria-live="polite">
+      <div id="word" class="word"></div>
+      <p id="message" class="message">Escolha uma letra para começar!</p>
+    </section>
+
+    <section class="keyboard" id="keyboard" aria-label="Teclado de letras"></section>
+    <p class="footer">80+ palavras no banco · use o teclado do computador também</p>
+    <button class="restart" id="restart">⟳ Novo jogo</button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
